@@ -1,34 +1,130 @@
-# Gradle files
-.gradle/
-build/
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaroujiMarket - Électronique</title>
 
-# Local configuration file (sdk path, etc)
-local.properties
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f0f2f5;
+}
 
-# Log/OS Files
-*.log
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+/* PRODUCTS GRID */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+/* PRODUCT CARD */
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
 
-# Keystore files
-*.jks
-*.keystore
+.card:hover {
+    transform: translateY(-5px);
+}
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
 
-# Android Profiling
-*.hprof
+.price {
+    color: #ff6600;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* BUTTON */
+button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e65c00;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #203a43;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>FaroujiMarket</h1>
+    <p>Votre boutique électronique en ligne</p>
+</header>
+
+<section class="products">
+
+<div class="card">
+    <img src="https://via.placeholder.com/300x200" alt="Produit 1">
+    <h3>Écouteurs Bluetooth</h3>
+    <p class="price">199 DH</p>
+    <button onclick="order('Écouteurs Bluetooth - 199 DH')">Commander</button>
+</div>
+
+<div class="card">
+    <img src="https://via.placeholder.com/300x200" alt="Produit 2">
+    <h3>Smart Watch</h3>
+    <p class="price">349 DH</p>
+    <button onclick="order('Smart Watch - 349 DH')">Commander</button>
+</div>
+
+<div class="card">
+    <img src="https://via.placeholder.com/300x200" alt="Produit 3">
+    <h3>Power Bank 20000mAh</h3>
+    <p class="price">249 DH</p>
+    <button onclick="order('Power Bank 20000mAh - 249 DH')">Commander</button>
+</div>
+
+</section>
+
+<footer>
+    © 2026 FaroujiMarket - Contact: 0761770312
+</footer>
+
+<script>
+function order(product) {
+    var phone = "212761770312";
+    var message = "Bonjour, je veux commander: " + product;
+    var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
